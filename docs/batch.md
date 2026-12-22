@@ -4,7 +4,7 @@ Code: [`src/llm_from_scratch/batch.py`](../src/llm_from_scratch/batch.py). Tests
 
 Answers many requests at once.
 
-A processor multiplies one large table almost as fast as a small one. So writing one token for 16 people takes far less than 16 times as long as for one.
+Multiplying one large table is quicker than many small ones, one after the other. So writing a token for four people takes less than four times as long as for one. How much is saved depends on the machine: [on this laptop](benchmarks.md) it stops at about four. Graphics cards gain far more.
 
 ## How it works
 

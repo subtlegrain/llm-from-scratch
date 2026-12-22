@@ -33,6 +33,16 @@ def middle(run: Callable[[], object], times: int = 3) -> float:
     return sorted(spent)[times // 2]
 
 
+def fastest(run: Callable[[], object], times: int) -> float:
+    """Other programs can only slow a run down, so the fastest one is the least disturbed."""
+    spent = []
+    for _ in range(times):
+        start = time.perf_counter()
+        run()
+        spent.append(time.perf_counter() - start)
+    return min(spent)
+
+
 def surprise(e: Engine, pieces: int = 60) -> float:
     n, total = e.context, 0.0
     for i in range(pieces):
@@ -48,8 +58,8 @@ def cache() -> dict[str, object]:
     rows = []
     for count in (16, 32, 64, 128, 248):
         prompt = held[:8].tolist()
-        fast = middle(partial(engine.generate, prompt, count))
-        slow = middle(partial(engine.generate, prompt, count, use_cache=False), 1)
+        fast = fastest(partial(engine.generate, prompt, count), 6)
+        slow = fastest(partial(engine.generate, prompt, count, use_cache=False), 3)
         same = engine.generate(prompt, count) == engine.generate(prompt, count, use_cache=False)
         rows.append({"tokens": count, "cache": fast, "no cache": slow, "same text": same})
         print(rows[-1], flush=True)
